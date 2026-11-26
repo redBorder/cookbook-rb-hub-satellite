@@ -1,1 +1,12 @@
-<%= JSON.pretty_generate(@resource) %>
+<%
+  auth_val = @resource['auth_token'].to_s
+  auth_json = auth_val.include?('{{') ? "\"#{auth_val}\"" : auth_val.to_json
+-%>
+{
+  "addr": <%= @resource['addr'].to_json %>,
+  "auth_token": <%= auth_json %>,
+  "authorized_keys_dir": <%= @resource['authorized_keys_dir'].to_json %>,
+  "my_url": <%= @resource['my_url'].to_json %>,
+  "peers": <%= JSON.pretty_generate(@resource['peers']).gsub("\n", "\n  ") %>,
+  "advertise_peers": <%= @resource['advertise_peers'].to_json %><%= @resource.key?('registration_token') ? ",\n  \"registration_token\": #{@resource['registration_token'].to_json}" : '' %>
+}

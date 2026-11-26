@@ -19,7 +19,7 @@ action :add do
     package_name = 'redborder-hub'
 
     if auth_token.to_s.strip.empty?
-      Chef::Log.error('redborder-hub: auth_token is not set (passwords/hub data bag), skipping hub configuration')
+      Chef::Log.error('redborder-hub: auth_token is not set, skipping hub configuration')
       next
     end
 
@@ -77,18 +77,30 @@ action :add do
     }
     resource_data['registration_token'] = registration_token unless registration_token.to_s.empty?
 
-    template "#{config_dir}/hub.json" do
+    service service_name do
+      service_name service_name
+      ignore_failure true
+      supports status: true, restart: true, start: true, reload: true, enable: true
+      action :nothing
+    end
+
+    openbao_secret_file 'redborder-hub-config' do
       source 'hub.json.erb'
-      owner user
+      cookbook 'rb-hub-satellite'
+      variables(resource: resource_data)
+      destination '/run/rb-secrets/redborder-hub/hub.json'
+      owner 'root'
       group user
       mode '0640'
-      cookbook 'rb-hub-satellite'
-      retries 2
-      variables(resource: resource_data)
+      unit service_name
+    end
+
+    link "#{config_dir}/hub.json" do
+      to '/run/rb-secrets/redborder-hub/hub.json'
       notifies :restart, "service[#{service_name}]", :delayed
     end
 
-    service service_name do
+    service "start_#{service_name}" do
       service_name service_name
       ignore_failure true
       supports status: true, restart: true, start: true, reload: true, enable: true
