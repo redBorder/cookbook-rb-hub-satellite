@@ -25,3 +25,6 @@ attribute :ftp_backup, kind_of: [TrueClass, FalseClass], default: false
 # Also register the device_shell command, which runs redborder-proxy's
 # rb_device_shell (HubSatellite::Commands#device_shell_satellite_commands).
 attribute :device_shell, kind_of: [TrueClass, FalseClass], default: false
+# Also register the vulnerability scanner commands (rb-scanner of
+# redborder-scanner, HubSatellite::Commands#scanner_satellite_commands).
+attribute :scanner, kind_of: [TrueClass, FalseClass], default: false
