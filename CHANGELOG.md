@@ -1,6 +1,14 @@
 cookbook-rb-hub-satellite CHANGELOG
 ===============
 
+## 1.2.0
+
+  - Miguel Negrón
+    - [2186daf] Merge pull request #8 from redBorder/rework_scanner_module
+  - manegron
+    - [2186daf] Merge pull request #8 from redBorder/rework_scanner_module
+    - [997ae71] New scanner
+
 ## 1.1.0
 
   - Miguel Negrón
