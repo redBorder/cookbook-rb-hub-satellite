@@ -79,6 +79,36 @@ module HubSatellite
     # 512 KB message limit. The script ends the session on its own (connect
     # plus max_session, at most 600s, the longest a hub /dispatch waits), so
     # timeout_seconds is only a backstop.
+    # Lets redborder-webui run vulnerability scans from a client proxy with
+    # redborder-scanner's rb-scanner engine. scanner_start reads the job (with
+    # the per-run callback token) on stdin, validates it and starts the scan
+    # detached, so it returns at once; the engine reports to the webui over
+    # HTTPS by itself. The job is JSON built by the webui: it is only checked
+    # here to be a JSON object, rb-scanner validates every field.
+    def scanner_satellite_commands
+      engine = '/usr/lib/redborder/bin/rb-scanner'
+      {
+        'scanner_start' => {
+          'executable' => engine,
+          'args' => ['start'],
+          'stdin_param' => 'job',
+          'param_rules' => { 'job' => { 'regex' => '^\\{[\\s\\S]+\\}$', 'required' => true } },
+          'timeout_seconds' => 30,
+        },
+        'scanner_cancel' => {
+          'executable' => engine,
+          'args' => ['cancel', '-run-id', '$run_id'],
+          'param_rules' => { 'run_id' => { 'regex' => '^[0-9]{1,12}$', 'required' => true } },
+          'timeout_seconds' => 30,
+        },
+        'scanner_status' => {
+          'executable' => engine,
+          'args' => ['status'],
+          'timeout_seconds' => 15,
+        },
+      }
+    end
+
     def device_shell_satellite_commands
       {
         'device_shell' => {
