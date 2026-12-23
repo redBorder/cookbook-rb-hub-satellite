@@ -1,6 +1,15 @@
 cookbook-rb-hub-satellite CHANGELOG
 ===============
 
+## 2.0.0
+
+  - Miguel Negrón
+    - [a2d292e] Merge pull request #7 from redBorder/improvement/#27292_remove_consul
+  - manegron
+    - [a2d292e] Merge pull request #7 from redBorder/improvement/#27292_remove_consul
+    - [ebbc792] Merge branch 'development' into improvement/#27292_remove_consul
+    - [c0e5a29] Remove consul dependencies
+
 ## 1.2.0
 
   - Miguel Negrón
