@@ -6,7 +6,7 @@ unified_mode true
 resource_name :rbhub_config
 provides :rbhub_config
 
-actions :add, :remove, :register, :deregister
+actions :add, :remove
 default_action :add
 
 attribute :cdomain, kind_of: String, default: 'redborder.cluster'
