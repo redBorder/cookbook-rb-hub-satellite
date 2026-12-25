@@ -35,6 +35,7 @@ action :add do
     commands = commands.merge(ftp_backup_satellite_commands) if new_resource.ftp_backup
     commands = commands.merge(device_shell_satellite_commands) if new_resource.device_shell
     commands = commands.merge(scanner_satellite_commands) if new_resource.scanner
+    commands = commands.merge(mail_quarantine_satellite_commands) if new_resource.mail_quarantine
 
     resource_data = {
       'hub_url' => hub_url,
