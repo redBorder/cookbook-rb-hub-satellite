@@ -1,6 +1,14 @@
 cookbook-rb-hub-satellite CHANGELOG
 ===============
 
+## 2.1.0
+
+  - Miguel Negrón
+    - [d744b9a] Merge pull request #10 from redBorder/feature/mail_quarantine_commands
+  - manegron
+    - [d744b9a] Merge pull request #10 from redBorder/feature/mail_quarantine_commands
+    - [fadfa7e] Add the mail quarantine commands to the satellite
+
 ## 2.0.0
 
   - Miguel Negrón
