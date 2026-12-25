@@ -109,6 +109,38 @@ module HubSatellite
       }
     end
 
+    # Lets redborder-webui manage the quarantine of a mail gateway
+    # (redborder-mailgateway's rb_mail_quarantine) without ssh. The script runs
+    # as rb_filter, the owner of the quarantined mails, and prints its result
+    # as JSON. Mail ids are <sensor_uuid>_<number>, comma separated, or 'all'.
+    def mail_quarantine_satellite_commands
+      runuser = ['/usr/sbin/runuser', '-u', 'rb_filter', '--', '/usr/lib/redborder/bin/rb_mail_quarantine']
+      mails = {
+        'regex' => '^(all|[0-9a-f-]{36}_[0-9]{1,25}(,[0-9a-f-]{36}_[0-9]{1,25})*)$',
+        'required' => true,
+      }
+      {
+        'mail_quarantine_list' => {
+          'executable' => runuser.first,
+          'args' => runuser.drop(1) + ['--list', '--json'],
+          'max_bytes' => 491520,
+          'timeout_seconds' => 30,
+        },
+        'mail_quarantine_release' => {
+          'executable' => runuser.first,
+          'args' => runuser.drop(1) + ['--release', '--json', '--mails', '$mails'],
+          'param_rules' => { 'mails' => mails },
+          'timeout_seconds' => 120,
+        },
+        'mail_quarantine_drop' => {
+          'executable' => runuser.first,
+          'args' => runuser.drop(1) + ['--drop', '--json', '--mails', '$mails'],
+          'param_rules' => { 'mails' => mails },
+          'timeout_seconds' => 60,
+        },
+      }
+    end
+
     def device_shell_satellite_commands
       {
         'device_shell' => {

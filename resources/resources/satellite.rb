@@ -28,3 +28,6 @@ attribute :device_shell, kind_of: [TrueClass, FalseClass], default: false
 # Also register the vulnerability scanner commands (rb-scanner of
 # redborder-scanner, HubSatellite::Commands#scanner_satellite_commands).
 attribute :scanner, kind_of: [TrueClass, FalseClass], default: false
+# Also register the mail quarantine commands (rb_mail_quarantine of
+# redborder-mailgateway, HubSatellite::Commands#mail_quarantine_satellite_commands).
+attribute :mail_quarantine, kind_of: [TrueClass, FalseClass], default: false
