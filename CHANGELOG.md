@@ -1,6 +1,13 @@
 cookbook-rb-hub-satellite CHANGELOG
 ===============
 
+## 2.1.1
+
+  - Miguel Negrón
+    - [992c9c6] Merge pull request #11 from redBorder/feature/sbom
+  - manegron
+    - [992c9c6] Generate the SBOM and the vulnerability report of each release
+
 ## 2.1.0
 
   - Miguel Negrón
