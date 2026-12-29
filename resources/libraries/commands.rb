@@ -141,6 +141,21 @@ module HubSatellite
       }
     end
 
+    # Status of the local redborder-monitor (errors per sensor and monitor) for
+    # Monitor > redborder-monitor of the webui. Fixed arguments, no params: it
+    # only asks the daemon for the counters it keeps ("status", never "reset").
+    # Under the hub's 512 KB message limit (about a thousand sensors).
+    def monitor_status_satellite_commands
+      {
+        'monitor_status' => {
+          'executable' => '/usr/bin/redborder-monitor',
+          'args' => ['-t', '-c', '/etc/redborder-monitor/config.json'],
+          'max_bytes' => 491520,
+          'timeout_seconds' => 10,
+        },
+      }
+    end
+
     def device_shell_satellite_commands
       {
         'device_shell' => {
