@@ -1,6 +1,13 @@
 cookbook-rb-hub-satellite CHANGELOG
 ===============
 
+## 2.2.0
+
+  - Miguel Negrón
+    - [2ca1d88] Merge pull request #12 from redBorder/improvement/#27940_monitor_status_command
+  - manegron
+    - [a50e39e] Add the monitor_status command to redborder-satellite
+
 ## 2.1.1
 
   - Miguel Negrón
