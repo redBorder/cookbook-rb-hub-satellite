@@ -1,6 +1,13 @@
 cookbook-rb-hub-satellite CHANGELOG
 ===============
 
+## 2.2.2
+
+  - Miguel Negrón
+    - [0694cbd] Merge pull request #17 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [9acefdd] Update the pinned actions to their Node 24 versions
+
 ## 2.2.1
 
   - Miguel Negrón
