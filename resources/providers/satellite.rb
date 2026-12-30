@@ -15,7 +15,8 @@ action :add do
     auth_token = new_resource.auth_token
     private_key_path = new_resource.private_key_path
     agent_id = new_resource.agent_id
-    insecure_skip_verify = new_resource.insecure_skip_verify
+    # rb-common creates this file when the certificate of the hub is valid for the CA of the manager
+    insecure_skip_verify = new_resource.insecure_skip_verify && !::File.exist?("/etc/redborder/manager-tls/#{URI(hub_url).host}")
     commands_input = new_resource.commands
     service_name = 'redborder-satellite'
     package_name = 'redborder-satellite'
