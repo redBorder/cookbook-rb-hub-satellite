@@ -1,6 +1,13 @@
 cookbook-rb-hub-satellite CHANGELOG
 ===============
 
+## 2.2.1
+
+  - Miguel Negrón
+    - [99b5969] Merge pull request #13 from redBorder/improvement/#27985_pin_ci_tools
+  - manegron
+    - [107cafd] Pin the CI tools and restrict the workflow token
+
 ## 2.2.0
 
   - Miguel Negrón
